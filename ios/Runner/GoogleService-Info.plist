@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>777071961638-tf9m981umbft28k8i2o4cpe345a4fsfq.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.777071961638-tf9m981umbft28k8i2o4cpe345a4fsfq</string>
+	<key>API_KEY</key>
+	<string>AIzaSyBPljqRYqlyOHFNQVjdcMciRWmWIanxlzI</string>
+	<key>GCM_SENDER_ID</key>
+	<string>777071961638</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.travelCase</string>
+	<key>PROJECT_ID</key>
+	<string>travelapp-59fc6</string>
+	<key>STORAGE_BUCKET</key>
+	<string>travelapp-59fc6.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:777071961638:ios:3ad44264220c5531d528e7</string>
+</dict>
+</plist>

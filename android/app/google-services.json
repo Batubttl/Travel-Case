@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "777071961638",
+    "project_id": "travelapp-59fc6",
+    "storage_bucket": "travelapp-59fc6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:777071961638:android:22813c5fb7cf2d29d528e7",
+        "android_client_info": {
+          "package_name": "com.example.travel_case"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "777071961638-qmqo7vgdpthr90pifccaso4h3i1et8h0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBZ5ASeNqDOpCheRPxib2_HlodFhysoiGc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "777071961638-qmqo7vgdpthr90pifccaso4h3i1et8h0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "777071961638-tf9m981umbft28k8i2o4cpe345a4fsfq.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.travelCase"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
