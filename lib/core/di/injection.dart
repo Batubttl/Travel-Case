@@ -10,7 +10,7 @@ final getIt = GetIt.instance;
 
 @InjectableInit()
 Future<void> configureDependencies() async {
-  await getIt.init();
+  getIt.init();
 
   // Singleton pattern ile manuel kayıt
   _registerSingletons();

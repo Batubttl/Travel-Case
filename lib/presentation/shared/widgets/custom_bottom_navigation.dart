@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
+import '../../../l10n/app_localizations.dart';
 
 class CustomBottomNavigation extends StatelessWidget {
   final int currentIndex;
@@ -24,11 +24,8 @@ class CustomBottomNavigation extends StatelessWidget {
             offset: const Offset(0, -2),
           ),
         ],
-        border: Border(
-          top: BorderSide(
-            color: AppColors.bottomNavBorder,
-            width: 0.5,
-          ),
+        border: const Border(
+          top: BorderSide(color: AppColors.bottomNavBorder, width: 0.5),
         ),
       ),
       child: SafeArea(
@@ -40,13 +37,13 @@ class CustomBottomNavigation extends StatelessWidget {
               _buildNavItem(
                 index: 0,
                 icon: Icons.home_rounded,
-                label: AppStrings.home,
+                label: AppLocalizations.of(context)?.home ?? 'Home',
                 isSelected: currentIndex == 0,
               ),
               _buildNavItem(
                 index: 1,
                 icon: Icons.person_rounded,
-                label: AppStrings.profile,
+                label: AppLocalizations.of(context)?.profile ?? 'Profile',
                 isSelected: currentIndex == 1,
               ),
             ],
@@ -68,7 +65,7 @@ class CustomBottomNavigation extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected 
+          color: isSelected
               ? AppColors.bottomNavSelected.withOpacity(0.1)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
@@ -78,7 +75,7 @@ class CustomBottomNavigation extends StatelessWidget {
           children: [
             Icon(
               icon,
-              color: isSelected 
+              color: isSelected
                   ? AppColors.bottomNavSelected
                   : AppColors.bottomNavUnselected,
               size: 24,
@@ -87,7 +84,7 @@ class CustomBottomNavigation extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                color: isSelected 
+                color: isSelected
                     ? AppColors.bottomNavSelected
                     : AppColors.bottomNavUnselected,
                 fontSize: 12,

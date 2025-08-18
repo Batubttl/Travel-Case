@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../data/models/travel_model.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
+import '../../../l10n/app_localizations.dart';
 
 class TravelCard extends StatelessWidget {
   final TravelModel travel;
@@ -18,21 +18,16 @@ class TravelCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Image
           ClipRRect(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-            child: AspectRatio(
-              aspectRatio: 16 / 9,
-              child: _buildImage(),
-            ),
+            child: AspectRatio(aspectRatio: 16 / 9, child: _buildImage()),
           ),
-          
+
           // Content
           Padding(
             padding: const EdgeInsets.all(16),
@@ -56,19 +51,23 @@ class TravelCard extends StatelessWidget {
                     IconButton(
                       onPressed: onFavoriteToggle,
                       icon: Icon(
-                        travel.isFavorite ? Icons.favorite : Icons.favorite_border,
-                        color: travel.isFavorite ? AppColors.favorite : AppColors.textSecondary,
+                        travel.isFavorite
+                            ? Icons.favorite
+                            : Icons.favorite_border,
+                        color: travel.isFavorite
+                            ? AppColors.favorite
+                            : AppColors.textSecondary,
                       ),
                     ),
                   ],
                 ),
-                
+
                 const SizedBox(height: 8),
-                
+
                 // Location
                 Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.location_on,
                       size: 16,
                       color: AppColors.textSecondary,
@@ -86,17 +85,13 @@ class TravelCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                
+
                 const SizedBox(height: 8),
-                
+
                 // Rating
                 Row(
                   children: [
-                    Icon(
-                      Icons.star,
-                      size: 16,
-                      color: AppColors.rating,
-                    ),
+                    const Icon(Icons.star, size: 16, color: AppColors.rating),
                     const SizedBox(width: 4),
                     Text(
                       '${travel.rating} (${travel.reviewCount})',
@@ -106,9 +101,9 @@ class TravelCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                
+
                 const SizedBox(height: 12),
-                
+
                 // Price and Book Button
                 Row(
                   children: [
@@ -117,17 +112,17 @@ class TravelCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            AppStrings.priceFrom,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
+                            AppLocalizations.of(context)?.priceFrom ?? 'Price',
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: AppColors.textSecondary),
                           ),
                           Text(
                             '${travel.price.toInt()}₺',
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primary,
-                            ),
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primary,
+                                ),
                           ),
                         ],
                       ),
@@ -143,7 +138,9 @@ class TravelCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
-                      child: Text(AppStrings.bookNow),
+                      child: Text(
+                        AppLocalizations.of(context)?.bookNow ?? 'Book Now',
+                      ),
                     ),
                   ],
                 ),
@@ -166,7 +163,7 @@ class TravelCard extends StatelessWidget {
         },
       );
     }
-    
+
     // Eğer network URL ise, Image.network kullan
     if (travel.imageUrl.startsWith('http')) {
       return Image.network(
@@ -177,7 +174,7 @@ class TravelCard extends StatelessWidget {
         },
       );
     }
-    
+
     // Default olarak asset image kullan
     return Image.asset(
       TravelModel.defaultImagePath,
@@ -192,11 +189,7 @@ class TravelCard extends StatelessWidget {
     return Container(
       color: AppColors.textSecondary,
       child: const Center(
-        child: Icon(
-          Icons.image,
-          size: 50,
-          color: Colors.white,
-        ),
+        child: Icon(Icons.image, size: 50, color: Colors.white),
       ),
     );
   }

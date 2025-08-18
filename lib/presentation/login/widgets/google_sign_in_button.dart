@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
+import '../../../l10n/app_localizations.dart';
 
 class GoogleSignInButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -25,7 +25,7 @@ class GoogleSignInButton extends StatelessWidget {
           elevation: 2,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: AppColors.divider),
+            side: const BorderSide(color: AppColors.divider),
           ),
         ),
         child: isLoading
@@ -68,7 +68,8 @@ class GoogleSignInButton extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    AppStrings.signInWithGoogle,
+                    AppLocalizations.of(context)?.signInWithGoogle ??
+                        'Sign in with Google',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w500,
                     ),

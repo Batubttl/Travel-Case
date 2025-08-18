@@ -11,9 +11,11 @@ class TravelGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     // Ekran boyutuna göre grid ayarları
     final screenWidth = MediaQuery.of(context).size.width;
-    final crossAxisCount = screenWidth > 600 ? 3 : 2; // Tablet için 3, telefon için 2
+    final crossAxisCount = screenWidth > 600
+        ? 3
+        : 2; // Tablet için 3, telefon için 2
     final childAspectRatio = screenWidth > 600 ? 0.85 : 0.8;
-    
+
     return GridView.builder(
       padding: const EdgeInsets.all(12),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -32,9 +34,7 @@ class TravelGrid extends StatelessWidget {
   Widget _buildGridItem(BuildContext context, TravelModel travel) {
     return Card(
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -107,7 +107,7 @@ class TravelGrid extends StatelessWidget {
                   // Location
                   Row(
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.location_on,
                         size: 8,
                         color: AppColors.textSecondary,
@@ -133,7 +133,7 @@ class TravelGrid extends StatelessWidget {
                   // Rating
                   Row(
                     children: [
-                      Icon(Icons.star, size: 8, color: AppColors.rating),
+                      const Icon(Icons.star, size: 8, color: AppColors.rating),
                       const SizedBox(width: 1),
                       Text(
                         '${travel.rating}',
@@ -176,7 +176,7 @@ class TravelGrid extends StatelessWidget {
         },
       );
     }
-    
+
     // Eğer network URL ise, Image.network kullan
     if (travel.imageUrl.startsWith('http')) {
       return Image.network(
@@ -188,7 +188,7 @@ class TravelGrid extends StatelessWidget {
         },
       );
     }
-    
+
     // Default olarak asset image kullan
     return Image.asset(
       TravelModel.defaultImagePath,
@@ -204,11 +204,7 @@ class TravelGrid extends StatelessWidget {
     return Container(
       color: AppColors.textSecondary,
       child: const Center(
-        child: Icon(
-          Icons.image,
-          size: 30,
-          color: Colors.white,
-        ),
+        child: Icon(Icons.image, size: 30, color: Colors.white),
       ),
     );
   }

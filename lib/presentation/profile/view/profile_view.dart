@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import '../../login/cubit/login_cubit.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/app_constants.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../shared/widgets/language_selector.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
@@ -32,23 +32,24 @@ class ProfileView extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    AppStrings.profile,
+                    AppLocalizations.of(context)?.profile ?? 'Profile',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
                     ),
                   ),
                 ),
+                const LanguageSelector(),
               ],
             ),
           ),
-          
+
           // Content
           Expanded(
             child: BlocBuilder<LoginCubit, LoginState>(
               builder: (context, state) {
                 final user = context.read<LoginCubit>().getCurrentUser();
-                
+
                 if (user == null) {
                   return const Center(
                     child: CircularProgressIndicator(color: AppColors.primary),
@@ -90,30 +91,32 @@ class ProfileView extends StatelessWidget {
                                   : null,
                             ),
                             const SizedBox(height: 16),
-                            
+
                             // User Name
                             Text(
-                              user.displayName ?? 'Kullanıcı',
-                              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.textPrimary,
-                              ),
+                              user.displayName ??
+                                  (AppLocalizations.of(context)?.user ??
+                                      'User'),
+                              style: Theme.of(context).textTheme.headlineSmall
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.textPrimary,
+                                  ),
                             ),
                             const SizedBox(height: 8),
-                            
+
                             // User Email
                             Text(
                               user.email ?? '',
-                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(color: AppColors.textSecondary),
                             ),
                           ],
                         ),
                       ),
-                      
+
                       const SizedBox(height: 24),
-                      
+
                       // User Details
                       Container(
                         decoration: BoxDecoration(
@@ -131,33 +134,57 @@ class ProfileView extends StatelessWidget {
                           children: [
                             _buildDetailItem(
                               icon: Icons.person_outline,
-                              title: 'Ad Soyad',
-                              value: user.displayName ?? 'Belirtilmemiş',
+                              title:
+                                  AppLocalizations.of(context)?.fullName ??
+                                  'Full Name',
+                              value:
+                                  user.displayName ??
+                                  (AppLocalizations.of(context)?.notSpecified ??
+                                      'Not specified'),
                             ),
                             _buildDivider(),
                             _buildDetailItem(
                               icon: Icons.email_outlined,
-                              title: 'E-posta',
-                              value: user.email ?? 'Belirtilmemiş',
+                              title:
+                                  AppLocalizations.of(context)?.email ??
+                                  'Email',
+                              value:
+                                  user.email ??
+                                  (AppLocalizations.of(context)?.notSpecified ??
+                                      'Not specified'),
                             ),
                             _buildDivider(),
                             _buildDetailItem(
                               icon: Icons.calendar_today_outlined,
-                              title: 'Hesap Oluşturma Tarihi',
-                              value: _formatDate(user.metadata.creationTime),
+                              title:
+                                  AppLocalizations.of(
+                                    context,
+                                  )?.accountCreationDate ??
+                                  'Account Creation Date',
+                              value: _formatDate(
+                                user.metadata.creationTime,
+                                context,
+                              ),
                             ),
                             _buildDivider(),
                             _buildDetailItem(
                               icon: Icons.access_time_outlined,
-                              title: 'Son Giriş Tarihi',
-                              value: _formatDate(user.metadata.lastSignInTime),
+                              title:
+                                  AppLocalizations.of(
+                                    context,
+                                  )?.lastSignInDate ??
+                                  'Last Sign In Date',
+                              value: _formatDate(
+                                user.metadata.lastSignInTime,
+                                context,
+                              ),
                             ),
                           ],
                         ),
                       ),
-                      
+
                       const SizedBox(height: 24),
-                      
+
                       // Menu Items
                       Container(
                         decoration: BoxDecoration(
@@ -175,8 +202,12 @@ class ProfileView extends StatelessWidget {
                           children: [
                             _buildMenuItem(
                               icon: Icons.favorite,
-                              title: 'Favorilerim',
-                              subtitle: 'Kaydettiğin seyahatler',
+                              title:
+                                  AppLocalizations.of(context)?.myFavorites ??
+                                  'My Favorites',
+                              subtitle:
+                                  AppLocalizations.of(context)?.savedTravels ??
+                                  'Saved travels',
                               onTap: () {
                                 // TODO: Navigate to favorites
                               },
@@ -184,8 +215,14 @@ class ProfileView extends StatelessWidget {
                             _buildDivider(),
                             _buildMenuItem(
                               icon: Icons.history,
-                              title: 'Geçmiş',
-                              subtitle: 'Önceki seyahatlerin',
+                              title:
+                                  AppLocalizations.of(context)?.myBookings ??
+                                  'My Bookings',
+                              subtitle:
+                                  AppLocalizations.of(
+                                    context,
+                                  )?.previousTravels ??
+                                  'Previous travels',
                               onTap: () {
                                 // TODO: Navigate to history
                               },
@@ -193,8 +230,12 @@ class ProfileView extends StatelessWidget {
                             _buildDivider(),
                             _buildMenuItem(
                               icon: Icons.settings,
-                              title: 'Ayarlar',
-                              subtitle: 'Uygulama ayarları',
+                              title:
+                                  AppLocalizations.of(context)?.settings ??
+                                  'Settings',
+                              subtitle:
+                                  AppLocalizations.of(context)?.appSettings ??
+                                  'App Settings',
                               onTap: () {
                                 // TODO: Navigate to settings
                               },
@@ -202,8 +243,11 @@ class ProfileView extends StatelessWidget {
                             _buildDivider(),
                             _buildMenuItem(
                               icon: Icons.help,
-                              title: 'Yardım',
-                              subtitle: 'Destek ve SSS',
+                              title:
+                                  AppLocalizations.of(context)?.help ?? 'Help',
+                              subtitle:
+                                  AppLocalizations.of(context)?.supportAndFAQ ??
+                                  'Support & FAQ',
                               onTap: () {
                                 // TODO: Navigate to help
                               },
@@ -211,16 +255,19 @@ class ProfileView extends StatelessWidget {
                           ],
                         ),
                       ),
-                      
+
                       const SizedBox(height: 24),
-                      
+
                       // Logout Button
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
                           onPressed: () {
                             context.read<LoginCubit>().signOut();
-                            Navigator.pushReplacementNamed(context, AppConstants.loginRoute);
+                            Navigator.pushReplacementNamed(
+                              context,
+                              AppConstants.loginRoute,
+                            );
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.error,
@@ -231,7 +278,7 @@ class ProfileView extends StatelessWidget {
                             ),
                           ),
                           child: Text(
-                            AppStrings.logout,
+                            AppLocalizations.of(context)?.logout ?? 'Logout',
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -265,11 +312,7 @@ class ProfileView extends StatelessWidget {
               color: AppColors.primary.withOpacity(0.1),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(
-              icon,
-              color: AppColors.primary,
-              size: 20,
-            ),
+            child: Icon(icon, color: AppColors.primary, size: 20),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -314,11 +357,7 @@ class ProfileView extends StatelessWidget {
           color: AppColors.primary.withOpacity(0.1),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Icon(
-          icon,
-          color: AppColors.primary,
-          size: 20,
-        ),
+        child: Icon(icon, color: AppColors.primary, size: 20),
       ),
       title: Text(
         title,
@@ -329,9 +368,7 @@ class ProfileView extends StatelessWidget {
       ),
       subtitle: Text(
         subtitle,
-        style: const TextStyle(
-          color: AppColors.textSecondary,
-        ),
+        style: const TextStyle(color: AppColors.textSecondary),
       ),
       trailing: const Icon(
         Icons.arrow_forward_ios,
@@ -343,25 +380,23 @@ class ProfileView extends StatelessWidget {
   }
 
   Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      height: 1,
-      indent: 56,
-    );
+    return const Divider(color: AppColors.divider, height: 1, indent: 56);
   }
 
-  String _formatDate(DateTime? date) {
-    if (date == null) return 'Belirtilmemiş';
-    
+  String _formatDate(DateTime? date, BuildContext context) {
+    if (date == null)
+      return AppLocalizations.of(context)?.notSpecified ?? 'Not specified';
+
     final now = DateTime.now();
     final difference = now.difference(date);
-    
+
     if (difference.inDays == 0) {
-      return 'Bugün';
+      return AppLocalizations.of(context)?.today ?? 'Today';
     } else if (difference.inDays == 1) {
-      return 'Dün';
+      return AppLocalizations.of(context)?.yesterday ?? 'Yesterday';
     } else if (difference.inDays < 7) {
-      return '${difference.inDays} gün önce';
+      final days = difference.inDays;
+      return '$days days ago';
     } else if (difference.inDays < 30) {
       final weeks = (difference.inDays / 7).floor();
       return '$weeks hafta önce';

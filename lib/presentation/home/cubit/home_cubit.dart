@@ -3,7 +3,6 @@ import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 import '../../../data/models/travel_model.dart';
 import '../../../data/services/travel_service.dart';
-import '../../../core/constants/app_strings.dart';
 
 // View Modes
 enum ViewMode { list, grid }
@@ -38,7 +37,14 @@ class HomeSuccess extends HomeState {
   });
 
   @override
-  List<Object?> get props => [travels, viewMode, favorites, countries, regions, categories];
+  List<Object?> get props => [
+    travels,
+    viewMode,
+    favorites,
+    countries,
+    regions,
+    categories,
+  ];
 
   HomeSuccess copyWith({
     List<TravelModel>? travels,
@@ -83,7 +89,7 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> loadTravels() async {
     try {
       emit(HomeLoading());
-      
+
       // Tüm verileri paralel olarak yükle
       final futures = await Future.wait([
         _travelService.getTravels(),
@@ -91,20 +97,22 @@ class HomeCubit extends Cubit<HomeState> {
         _travelService.getRegions(),
         _travelService.getCategories(),
       ]);
-      
+
       _allTravels = futures[0] as List<TravelModel>;
       _countries = futures[1] as List<String>;
       _regions = futures[2] as List<String>;
       _categories = futures[3] as List<String>;
-      
-      emit(HomeSuccess(
-        travels: _allTravels,
-        viewMode: ViewMode.list,
-        favorites: _favorites,
-        countries: _countries,
-        regions: _regions,
-        categories: _categories,
-      ));
+
+      emit(
+        HomeSuccess(
+          travels: _allTravels,
+          viewMode: ViewMode.list,
+          favorites: _favorites,
+          countries: _countries,
+          regions: _regions,
+          categories: _categories,
+        ),
+      );
     } catch (e) {
       emit(HomeError('Seyahatler yüklenirken hata oluştu: $e'));
     }
@@ -112,27 +120,31 @@ class HomeCubit extends Cubit<HomeState> {
 
   void searchTravels(String query) async {
     if (query.isEmpty) {
-      emit(HomeSuccess(
-        travels: _allTravels,
-        viewMode: (state as HomeSuccess).viewMode,
-        favorites: _favorites,
-        countries: _countries,
-        regions: _regions,
-        categories: _categories,
-      ));
+      emit(
+        HomeSuccess(
+          travels: _allTravels,
+          viewMode: (state as HomeSuccess).viewMode,
+          favorites: _favorites,
+          countries: _countries,
+          regions: _regions,
+          categories: _categories,
+        ),
+      );
       return;
     }
 
     try {
       final filteredTravels = await _travelService.searchTravels(query);
-      emit(HomeSuccess(
-        travels: filteredTravels,
-        viewMode: (state as HomeSuccess).viewMode,
-        favorites: _favorites,
-        countries: _countries,
-        regions: _regions,
-        categories: _categories,
-      ));
+      emit(
+        HomeSuccess(
+          travels: filteredTravels,
+          viewMode: (state as HomeSuccess).viewMode,
+          favorites: _favorites,
+          countries: _countries,
+          regions: _regions,
+          categories: _categories,
+        ),
+      );
     } catch (e) {
       emit(HomeError('Arama yapılırken hata oluştu: $e'));
     }
@@ -161,15 +173,17 @@ class HomeCubit extends Cubit<HomeState> {
         endDate: endDate,
         tags: tags,
       );
-      
-      emit(HomeSuccess(
-        travels: filteredTravels,
-        viewMode: (state as HomeSuccess).viewMode,
-        favorites: _favorites,
-        countries: _countries,
-        regions: _regions,
-        categories: _categories,
-      ));
+
+      emit(
+        HomeSuccess(
+          travels: filteredTravels,
+          viewMode: (state as HomeSuccess).viewMode,
+          favorites: _favorites,
+          countries: _countries,
+          regions: _regions,
+          categories: _categories,
+        ),
+      );
     } catch (e) {
       emit(HomeError('Filtreleme yapılırken hata oluştu: $e'));
     }
@@ -178,10 +192,10 @@ class HomeCubit extends Cubit<HomeState> {
   void toggleViewMode() {
     if (state is HomeSuccess) {
       final currentState = state as HomeSuccess;
-      final newViewMode = currentState.viewMode == ViewMode.list 
-          ? ViewMode.grid 
+      final newViewMode = currentState.viewMode == ViewMode.list
+          ? ViewMode.grid
           : ViewMode.list;
-      
+
       emit(currentState.copyWith(viewMode: newViewMode));
     }
   }
@@ -190,24 +204,37 @@ class HomeCubit extends Cubit<HomeState> {
     if (state is HomeSuccess) {
       final currentState = state as HomeSuccess;
       final newFavorites = List<String>.from(_favorites);
-      
+
       if (newFavorites.contains(travelId)) {
         newFavorites.remove(travelId);
       } else {
         newFavorites.add(travelId);
       }
-      
+
       _favorites = newFavorites;
-      
+
       // Update travels with favorite status
       final updatedTravels = currentState.travels.map((travel) {
         return travel.copyWith(isFavorite: newFavorites.contains(travel.id));
       }).toList();
-      
-      emit(currentState.copyWith(
-        travels: updatedTravels,
-        favorites: newFavorites,
-      ));
-    }
-  }
+
+             emit(
+         currentState.copyWith(travels: updatedTravels, favorites: newFavorites),
+       );
+     }
+   }
+
+   void clearFilters() {
+     if (state is HomeSuccess) {
+       final currentState = state as HomeSuccess;
+       emit(HomeSuccess(
+         travels: _allTravels,
+         viewMode: currentState.viewMode,
+         favorites: _favorites,
+         countries: _countries,
+         regions: _regions,
+         categories: _categories,
+       ));
+     }
+   }
 }

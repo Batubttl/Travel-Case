@@ -1,6 +1,6 @@
 class AppStrings {
   // App Info
-  static const String appName = 'Travel Case';
+  static const String appName = 'Travel App';
   static const String appVersion = '1.0.0';
   static const String appDescription = 'Seyahat deneyimlerinizi keşfedin';
   

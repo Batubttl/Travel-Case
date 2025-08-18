@@ -5,6 +5,7 @@ import '../cubit/login_cubit.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/app_constants.dart';
+import '../../../l10n/app_localizations.dart';
 
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
@@ -69,7 +70,7 @@ class _LoginViewBody extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.flight,
                         size: 60,
                         color: AppColors.primary,
@@ -86,7 +87,8 @@ class _LoginViewBody extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      AppStrings.appDescription,
+                      AppLocalizations.of(context)?.discoverTravelExperiences ??
+                          'Discover your travel experiences',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: AppColors.textOnPrimary.withOpacity(0.8),
                       ),
@@ -117,7 +119,8 @@ class _LoginViewBody extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        AppStrings.welcomeBack,
+                        AppLocalizations.of(context)?.welcomeBack ??
+                            'Welcome Back',
                         style: Theme.of(context).textTheme.headlineMedium
                             ?.copyWith(
                               color: AppColors.textPrimary,
@@ -126,7 +129,8 @@ class _LoginViewBody extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        AppStrings.loginToContinue,
+                        AppLocalizations.of(context)?.loginToContinue ??
+                            'Sign in to continue',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: AppColors.textSecondary,
                         ),
